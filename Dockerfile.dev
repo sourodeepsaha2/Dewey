@@ -1,0 +1,22 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache libc6-compat
+
+# Copy workspace package manifests
+COPY package.json package-lock.json* ./
+COPY packages/shared/package.json ./packages/shared/
+COPY apps/api/package.json ./apps/api/
+COPY apps/worker/package.json ./apps/worker/
+COPY apps/web/package.json ./apps/web/
+COPY evals/package.json ./evals/
+COPY loadtests/package.json ./loadtests/
+COPY infra/package.json ./infra/
+
+RUN npm install
+
+# Copy source tree
+COPY . .
+
+EXPOSE 3000
