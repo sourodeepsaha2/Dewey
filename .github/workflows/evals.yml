@@ -1,0 +1,56 @@
+name: RAG Quality & Regression Evaluation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  rag-evaluation:
+    name: Evaluate Retrieval & Answer Quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Monorepo Workspaces
+        run: npm run build
+
+      - name: Run RAG Evaluation & Regression Guard
+        run: |
+          npm run eval -- \
+            --baseline evals/eval-baseline.json \
+            --threshold-recall 0.70 \
+            --threshold-faithfulness 0.75 \
+            --max-margin 0.05 \
+            --output eval-report.json \
+            --markdown eval-summary.md
+
+      - name: Publish Evaluation Summary to Step Summary
+        if: always()
+        run: |
+          if [ -f eval-summary.md ]; then
+            cat eval-summary.md >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Upload Evaluation Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-eval-report
+          path: |
+            eval-report.json
+            eval-summary.md
+          retention-days: 14
