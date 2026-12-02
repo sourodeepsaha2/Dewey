@@ -1,0 +1,19 @@
+{
+  "name": "@dewey/evals",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rimraf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc --noEmit",
+    "eval": "tsx src/cli.ts",
+    "eval:broken": "tsx src/cli.ts --break-chunking"
+  },
+  "dependencies": {
+    "@dewey/shared": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

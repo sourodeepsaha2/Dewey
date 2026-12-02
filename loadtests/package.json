@@ -1,0 +1,19 @@
+{
+  "name": "@dewey/loadtests",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "rimraf dist tsconfig.tsbuildinfo",
+    "typecheck": "tsc --noEmit",
+    "loadtest:chat": "k6 run src/chat-ramp.js",
+    "loadtest:mixed": "k6 run src/mixed-workload.js"
+  },
+  "dependencies": {
+    "@dewey/shared": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

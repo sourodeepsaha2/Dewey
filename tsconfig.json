@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@dewey/shared": ["packages/shared/src"],
+      "@dewey/shared/*": ["packages/shared/src/*"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*",
+    "apps/*/src/**/*",
+    "evals/src/**/*",
+    "loadtests/src/**/*",
+    "infra/src/**/*"
+  ],
+  "exclude": ["node_modules", "dist", "coverage"]
+}
