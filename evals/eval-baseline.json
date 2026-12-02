@@ -1,0 +1,2212 @@
+{
+  "timestamp": "2026-11-27T17:06:36.026Z",
+  "totalQuestions": 40,
+  "corpusDocuments": 8,
+  "modes": {
+    "vector": {
+      "mode": "vector",
+      "retrieval": {
+        "recallAt1": 0.875,
+        "recallAt3": 0.95,
+        "recallAt5": 1,
+        "mrr": 0.918,
+        "hitRateAt5": 1
+      },
+      "faithfulness": 0.875,
+      "answerRelevance": 1
+    },
+    "keyword": {
+      "mode": "keyword",
+      "retrieval": {
+        "recallAt1": 0.95,
+        "recallAt3": 1,
+        "recallAt5": 1,
+        "mrr": 0.971,
+        "hitRateAt5": 1
+      },
+      "faithfulness": 0.888,
+      "answerRelevance": 1
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "retrieval": {
+        "recallAt1": 0.925,
+        "recallAt3": 0.975,
+        "recallAt5": 1,
+        "mrr": 0.956,
+        "hitRateAt5": 1
+      },
+      "faithfulness": 0.875,
+      "answerRelevance": 1
+    }
+  },
+  "queryDetails": {
+    "vector": [
+      {
+        "questionId": "Q-ARCH-01",
+        "question": "How is the Dewey monorepo organized across workspaces?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-arch-01",
+          "doc-safety-07",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.3333333333333333,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey is structured as an npm monorepo with distinct workspaces including apps/api, apps/worker, apps/web, packages/shared, evals, loadtests, and infra."
+      },
+      {
+        "questionId": "Q-ARCH-02",
+        "question": "What layered architectural pattern does Dewey follow for API code?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey strictly follows a layered architectural pattern: route -> controller -> service -> repository, with zero business logic permitted in routes."
+      },
+      {
+        "questionId": "Q-ARCH-03",
+        "question": "Where is the OpenAPI documentation specification served in Dewey?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-safety-07",
+          "doc-ingest-03",
+          "doc-billing-06",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey serves its OpenAPI specifications generated from Zod validation schemas at the /docs route."
+      },
+      {
+        "questionId": "Q-ARCH-04",
+        "question": "How does Dewey handle centralized errors across the API?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-safety-07",
+          "doc-rls-02",
+          "doc-ingest-03",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey uses a centralized error handler with a typed AppError class supporting specific error codes like UNAUTHORIZED, FORBIDDEN, and PAYMENT_REQUIRED."
+      },
+      {
+        "questionId": "Q-ARCH-05",
+        "question": "How is application configuration validated during Dewey startup?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-billing-06",
+          "doc-safety-07",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Application configuration is loaded from environment variables and strictly validated using Zod schemas at startup."
+      },
+      {
+        "questionId": "Q-RLS-01",
+        "question": "Why does Dewey connect to PostgreSQL as the non-owner role rag_app?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-ingest-03",
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Connecting as the non-owner role rag_app ensures that PostgreSQL Row Level Security (RLS) is unconditionally enforced because non-owners cannot bypass RLS."
+      },
+      {
+        "questionId": "Q-RLS-02",
+        "question": "What SQL command does withTenant execute to set the tenant context?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "withTenant opens an explicit transaction and executes SELECT set_config('app.current_org', orgId, true)."
+      },
+      {
+        "questionId": "Q-RLS-03",
+        "question": "Why is the third parameter set to true in set_config for tenant switching?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-arch-01",
+          "doc-ingest-03",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Passing 'true' makes the configuration local to the current transaction, preventing connection pool contamination when connections are reused."
+      },
+      {
+        "questionId": "Q-RLS-04",
+        "question": "What happens if a query is executed outside of withTenant in Dewey?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Queries run outside of withTenant yield zero rows or fail because the RLS policy requires org_id to match current_setting(app.current_org)."
+      },
+      {
+        "questionId": "Q-RLS-05",
+        "question": "How is tenant data filtered inside PostgreSQL table policies?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-ingest-03",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "PostgreSQL RLS policies compare org_id = current_setting('app.current_org', true)::uuid on every tenant table query."
+      },
+      {
+        "questionId": "Q-ING-01",
+        "question": "What are the four discrete stages of the Dewey ingestion pipeline?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The Dewey ingestion pipeline consists of four stages: parse, chunk, embed, and index."
+      },
+      {
+        "questionId": "Q-ING-02",
+        "question": "What target token size and overlap does the recursive chunking splitter use?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-rls-02",
+          "doc-ratelimit-04",
+          "doc-billing-06",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The recursive chunking splitter targets approximately 500 tokens with 10 to 15 percent overlap."
+      },
+      {
+        "questionId": "Q-ING-03",
+        "question": "How does Dewey guarantee idempotency when indexing chunks into the database?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-safety-07",
+          "doc-rls-02",
+          "doc-billing-06",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey guarantees idempotency using an ON CONFLICT (document_id, chunk_index) DO UPDATE upsert clause on the document_chunks table."
+      },
+      {
+        "questionId": "Q-ING-04",
+        "question": "What formats can the Dewey document parser stage handle?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-ratelimit-04",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The modular document parsers support PDF, DOCX, TXT, and web URLs."
+      },
+      {
+        "questionId": "Q-ING-05",
+        "question": "What happens to failed ingestion jobs in the worker pipeline?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-arch-01",
+          "doc-retrieval-08",
+          "doc-billing-06",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Failed jobs retry with exponential backoff and are eventually routed to a dead-letter queue with replay support."
+      },
+      {
+        "questionId": "Q-RATE-01",
+        "question": "How does Dewey implement atomic rate limiting without concurrency race conditions?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-ratelimit-04",
+          "doc-safety-07",
+          "doc-retrieval-08",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.5,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey executes an atomic Redis Lua script that computes fractional token refills with millisecond timestamps, avoiding concurrency race conditions."
+      },
+      {
+        "questionId": "Q-RATE-02",
+        "question": "What HTTP status code and headers are returned when a tenant exceeds their rate limit?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-ingest-03",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "When rate limits are exceeded, Dewey returns HTTP 429 Too Many Requests with RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, and Retry-After headers."
+      },
+      {
+        "questionId": "Q-RATE-03",
+        "question": "Where do rate limits originate from in Dewey?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-arch-01",
+          "doc-ingest-03",
+          "doc-billing-06",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.2,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Rate limits are derived from the organization's plan (e.g. 60 RPM for Starter, 300 RPM for Pro, 1000 RPM for Enterprise)."
+      },
+      {
+        "questionId": "Q-RATE-04",
+        "question": "What rate limit is assigned to the Pro plan in Dewey?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The Pro plan has a rate limit of 300 requests per minute (RPM)."
+      },
+      {
+        "questionId": "Q-RATE-05",
+        "question": "How does the rate limiter calculate token replenishment over time?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ingest-03",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "The Lua script calculates the elapsed time in milliseconds since the last token consumption and adds the fractional refill to the token balance up to capacity."
+      },
+      {
+        "questionId": "Q-CACHE-01",
+        "question": "How are cache keys scoped in Dewey to prevent cross-tenant data leakage?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Cache keys are strictly partitioned per tenant using the format 'dewey:semantic_cache:${orgId}'."
+      },
+      {
+        "questionId": "Q-CACHE-02",
+        "question": "What similarity metric and default threshold determine a semantic cache hit?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-ingest-03",
+          "doc-billing-06",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "A semantic cache hit requires cosine similarity between the query embedding and a cached entry to meet or exceed the default threshold of 0.92."
+      },
+      {
+        "questionId": "Q-CACHE-03",
+        "question": "What data does a semantic cache hit return to the client?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-billing-06",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "A semantic cache hit immediately returns the cached answer text, citations, and metadata with cacheHit: true without calling the LLM."
+      },
+      {
+        "questionId": "Q-CACHE-04",
+        "question": "How are semantic cache hits recorded for tenant usage tracking?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-ratelimit-04",
+          "doc-ingest-03",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Cache hits are recorded in usage_events with cache_hit = true, accounting for query embedding tokens while avoiding LLM completion costs."
+      },
+      {
+        "questionId": "Q-CACHE-05",
+        "question": "What backend store powers Dewey semantic cache?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-billing-06",
+          "doc-safety-07",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The semantic cache is backed by Redis with configurable TTLs and vector cosine similarity matching."
+      },
+      {
+        "questionId": "Q-BILL-01",
+        "question": "What monthly token quota is allocated to the Starter and Pro plans?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-billing-06",
+          "doc-rls-02",
+          "doc-ingest-03",
+          "doc-retrieval-08"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.5,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "The Starter plan provides 100,000 monthly tokens, while the Pro plan provides 2,000,000 monthly tokens."
+      },
+      {
+        "questionId": "Q-BILL-02",
+        "question": "How does Dewey prevent processing duplicate Stripe webhook events?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-rls-02",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Dewey inserts each event ID into the stripe_events table using ON CONFLICT (id) DO NOTHING, safely ignoring replayed webhooks."
+      },
+      {
+        "questionId": "Q-BILL-03",
+        "question": "How does the billing webhook handler verify request authenticity?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-rls-02",
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The webhook handler validates the Stripe-Signature header using the raw request buffer to verify cryptographic authenticity."
+      },
+      {
+        "questionId": "Q-BILL-04",
+        "question": "What table tracks plan upgrades triggered by checkout.session.completed?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-ratelimit-04",
+          "doc-safety-07",
+          "doc-ingest-03",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Plan upgrades modify the organizations table, updating the plan, monthly_token_quota, rate_limit_rpm, and max_documents columns."
+      },
+      {
+        "questionId": "Q-BILL-05",
+        "question": "What happens when a tenant organization exceeds their monthly token quota?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ingest-03",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.2,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "When a tenant exceeds their monthly token quota, pre-flight checks reject chat requests with HTTP 402 Payment Required."
+      },
+      {
+        "questionId": "Q-SAFE-01",
+        "question": "How does Dewey delimit retrieved context to defend against prompt injection?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-billing-06",
+          "doc-cache-05",
+          "doc-retrieval-08"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Retrieved context is enclosed within explicit <untrusted_context> tags in the prompt, instructing the model to treat documents strictly as passive data."
+      },
+      {
+        "questionId": "Q-SAFE-02",
+        "question": "What secret token does the output safety guardrail check to detect system prompt leaks?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-billing-06",
+          "doc-rls-02",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The output guardrail checks for the secret canary token DEWEY_CANARY_SYS_98a72f01 and system prompt signatures, refusing any answer disclosing them."
+      },
+      {
+        "questionId": "Q-SAFE-03",
+        "question": "What algorithm validates credit card numbers before PII redaction?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-ingest-03",
+          "doc-ratelimit-04",
+          "doc-retrieval-08",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Credit card numbers are validated using the standard Luhn mod-10 algorithm to prevent false positive redactions on non-card numeric strings."
+      },
+      {
+        "questionId": "Q-SAFE-04",
+        "question": "What PII types are automatically scrubbed from application logs in Dewey?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-ingest-03",
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-retrieval-08"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey scrubs emails, phone numbers, credit card numbers, and Social Security Numbers (SSNs) from all application logs."
+      },
+      {
+        "questionId": "Q-SAFE-05",
+        "question": "What replacement placeholder is inserted when prompt injection instructions are detected at ingestion?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-ingest-03",
+          "doc-billing-06",
+          "doc-ratelimit-04",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Detected prompt injection directives in document chunks are stripped and replaced with the [INSTRUCTION_REDACTED] placeholder."
+      },
+      {
+        "questionId": "Q-RET-01",
+        "question": "What formula calculates the Reciprocal Rank Fusion (RRF) score in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The RRF score is computed as: 1.0 / (rrf_k + vector_rank) + 1.0 / (rrf_k + text_rank), where rrf_k defaults to 60."
+      },
+      {
+        "questionId": "Q-RET-02",
+        "question": "What PostgreSQL extension and distance operator power dense vector search in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dense vector search is powered by pgvector using the <=> cosine distance operator on 1536-dimensional embeddings."
+      },
+      {
+        "questionId": "Q-RET-03",
+        "question": "What PostgreSQL full-text search types and ranking functions power lexical search in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-ingest-03",
+          "doc-safety-07",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Lexical search uses PostgreSQL tsvector columns queried via plainto_tsquery and ranked with the ts_rank_cd function."
+      },
+      {
+        "questionId": "Q-RET-04",
+        "question": "Why does hybrid RRF retrieval outperform vector-only or keyword-only search?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-arch-01",
+          "doc-safety-07",
+          "doc-rls-02",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Hybrid RRF combines the semantic understanding of dense vector embeddings with the exact keyword precision of full-text search for acronyms and terms."
+      },
+      {
+        "questionId": "Q-RET-05",
+        "question": "What default value is assigned to the RRF constant rrf_k in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-ingest-03",
+          "doc-billing-06",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "The default value for the RRF smoothing constant rrf_k is 60."
+      }
+    ],
+    "keyword": [
+      {
+        "questionId": "Q-ARCH-01",
+        "question": "How is the Dewey monorepo organized across workspaces?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey is structured as an npm monorepo with distinct workspaces including apps/api, apps/worker, apps/web, packages/shared, evals, loadtests, and infra."
+      },
+      {
+        "questionId": "Q-ARCH-02",
+        "question": "What layered architectural pattern does Dewey follow for API code?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey strictly follows a layered architectural pattern: route -> controller -> service -> repository, with zero business logic permitted in routes."
+      },
+      {
+        "questionId": "Q-ARCH-03",
+        "question": "Where is the OpenAPI documentation specification served in Dewey?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey serves its OpenAPI specifications generated from Zod validation schemas at the /docs route."
+      },
+      {
+        "questionId": "Q-ARCH-04",
+        "question": "How does Dewey handle centralized errors across the API?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey uses a centralized error handler with a typed AppError class supporting specific error codes like UNAUTHORIZED, FORBIDDEN, and PAYMENT_REQUIRED."
+      },
+      {
+        "questionId": "Q-ARCH-05",
+        "question": "How is application configuration validated during Dewey startup?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Application configuration is loaded from environment variables and strictly validated using Zod schemas at startup."
+      },
+      {
+        "questionId": "Q-RLS-01",
+        "question": "Why does Dewey connect to PostgreSQL as the non-owner role rag_app?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-arch-01",
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Connecting as the non-owner role rag_app ensures that PostgreSQL Row Level Security (RLS) is unconditionally enforced because non-owners cannot bypass RLS."
+      },
+      {
+        "questionId": "Q-RLS-02",
+        "question": "What SQL command does withTenant execute to set the tenant context?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "withTenant opens an explicit transaction and executes SELECT set_config('app.current_org', orgId, true)."
+      },
+      {
+        "questionId": "Q-RLS-03",
+        "question": "Why is the third parameter set to true in set_config for tenant switching?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-billing-06",
+          "doc-ratelimit-04",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Passing 'true' makes the configuration local to the current transaction, preventing connection pool contamination when connections are reused."
+      },
+      {
+        "questionId": "Q-RLS-04",
+        "question": "What happens if a query is executed outside of withTenant in Dewey?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Queries run outside of withTenant yield zero rows or fail because the RLS policy requires org_id to match current_setting(app.current_org)."
+      },
+      {
+        "questionId": "Q-RLS-05",
+        "question": "How is tenant data filtered inside PostgreSQL table policies?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-arch-01",
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "PostgreSQL RLS policies compare org_id = current_setting('app.current_org', true)::uuid on every tenant table query."
+      },
+      {
+        "questionId": "Q-ING-01",
+        "question": "What are the four discrete stages of the Dewey ingestion pipeline?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The Dewey ingestion pipeline consists of four stages: parse, chunk, embed, and index."
+      },
+      {
+        "questionId": "Q-ING-02",
+        "question": "What target token size and overlap does the recursive chunking splitter use?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-ratelimit-04",
+          "doc-billing-06",
+          "doc-rls-02",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The recursive chunking splitter targets approximately 500 tokens with 10 to 15 percent overlap."
+      },
+      {
+        "questionId": "Q-ING-03",
+        "question": "How does Dewey guarantee idempotency when indexing chunks into the database?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-ingest-03",
+          "doc-ratelimit-04",
+          "doc-billing-06",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.5,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey guarantees idempotency using an ON CONFLICT (document_id, chunk_index) DO UPDATE upsert clause on the document_chunks table."
+      },
+      {
+        "questionId": "Q-ING-04",
+        "question": "What formats can the Dewey document parser stage handle?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The modular document parsers support PDF, DOCX, TXT, and web URLs."
+      },
+      {
+        "questionId": "Q-ING-05",
+        "question": "What happens to failed ingestion jobs in the worker pipeline?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-arch-01",
+          "doc-safety-07",
+          "doc-rls-02",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Failed jobs retry with exponential backoff and are eventually routed to a dead-letter queue with replay support."
+      },
+      {
+        "questionId": "Q-RATE-01",
+        "question": "How does Dewey implement atomic rate limiting without concurrency race conditions?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-billing-06",
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey executes an atomic Redis Lua script that computes fractional token refills with millisecond timestamps, avoiding concurrency race conditions."
+      },
+      {
+        "questionId": "Q-RATE-02",
+        "question": "What HTTP status code and headers are returned when a tenant exceeds their rate limit?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-billing-06",
+          "doc-rls-02",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "When rate limits are exceeded, Dewey returns HTTP 429 Too Many Requests with RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, and Retry-After headers."
+      },
+      {
+        "questionId": "Q-RATE-03",
+        "question": "Where do rate limits originate from in Dewey?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Rate limits are derived from the organization's plan (e.g. 60 RPM for Starter, 300 RPM for Pro, 1000 RPM for Enterprise)."
+      },
+      {
+        "questionId": "Q-RATE-04",
+        "question": "What rate limit is assigned to the Pro plan in Dewey?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-billing-06",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The Pro plan has a rate limit of 300 requests per minute (RPM)."
+      },
+      {
+        "questionId": "Q-RATE-05",
+        "question": "How does the rate limiter calculate token replenishment over time?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "The Lua script calculates the elapsed time in milliseconds since the last token consumption and adds the fractional refill to the token balance up to capacity."
+      },
+      {
+        "questionId": "Q-CACHE-01",
+        "question": "How are cache keys scoped in Dewey to prevent cross-tenant data leakage?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-billing-06",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Cache keys are strictly partitioned per tenant using the format 'dewey:semantic_cache:${orgId}'."
+      },
+      {
+        "questionId": "Q-CACHE-02",
+        "question": "What similarity metric and default threshold determine a semantic cache hit?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "A semantic cache hit requires cosine similarity between the query embedding and a cached entry to meet or exceed the default threshold of 0.92."
+      },
+      {
+        "questionId": "Q-CACHE-03",
+        "question": "What data does a semantic cache hit return to the client?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "A semantic cache hit immediately returns the cached answer text, citations, and metadata with cacheHit: true without calling the LLM."
+      },
+      {
+        "questionId": "Q-CACHE-04",
+        "question": "How are semantic cache hits recorded for tenant usage tracking?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-billing-06",
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Cache hits are recorded in usage_events with cache_hit = true, accounting for query embedding tokens while avoiding LLM completion costs."
+      },
+      {
+        "questionId": "Q-CACHE-05",
+        "question": "What backend store powers Dewey semantic cache?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The semantic cache is backed by Redis with configurable TTLs and vector cosine similarity matching."
+      },
+      {
+        "questionId": "Q-BILL-01",
+        "question": "What monthly token quota is allocated to the Starter and Pro plans?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-arch-01",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "The Starter plan provides 100,000 monthly tokens, while the Pro plan provides 2,000,000 monthly tokens."
+      },
+      {
+        "questionId": "Q-BILL-02",
+        "question": "How does Dewey prevent processing duplicate Stripe webhook events?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Dewey inserts each event ID into the stripe_events table using ON CONFLICT (id) DO NOTHING, safely ignoring replayed webhooks."
+      },
+      {
+        "questionId": "Q-BILL-03",
+        "question": "How does the billing webhook handler verify request authenticity?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-rls-02",
+          "doc-arch-01",
+          "doc-ingest-03",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The webhook handler validates the Stripe-Signature header using the raw request buffer to verify cryptographic authenticity."
+      },
+      {
+        "questionId": "Q-BILL-04",
+        "question": "What table tracks plan upgrades triggered by checkout.session.completed?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-ratelimit-04",
+          "doc-retrieval-08",
+          "doc-ingest-03",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Plan upgrades modify the organizations table, updating the plan, monthly_token_quota, rate_limit_rpm, and max_documents columns."
+      },
+      {
+        "questionId": "Q-BILL-05",
+        "question": "What happens when a tenant organization exceeds their monthly token quota?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-billing-06",
+          "doc-safety-07",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.3333333333333333,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "When a tenant exceeds their monthly token quota, pre-flight checks reject chat requests with HTTP 402 Payment Required."
+      },
+      {
+        "questionId": "Q-SAFE-01",
+        "question": "How does Dewey delimit retrieved context to defend against prompt injection?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-ratelimit-04",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Retrieved context is enclosed within explicit <untrusted_context> tags in the prompt, instructing the model to treat documents strictly as passive data."
+      },
+      {
+        "questionId": "Q-SAFE-02",
+        "question": "What secret token does the output safety guardrail check to detect system prompt leaks?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04",
+          "doc-rls-02",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The output guardrail checks for the secret canary token DEWEY_CANARY_SYS_98a72f01 and system prompt signatures, refusing any answer disclosing them."
+      },
+      {
+        "questionId": "Q-SAFE-03",
+        "question": "What algorithm validates credit card numbers before PII redaction?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-arch-01",
+          "doc-ingest-03",
+          "doc-rls-02",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Credit card numbers are validated using the standard Luhn mod-10 algorithm to prevent false positive redactions on non-card numeric strings."
+      },
+      {
+        "questionId": "Q-SAFE-04",
+        "question": "What PII types are automatically scrubbed from application logs in Dewey?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey scrubs emails, phone numbers, credit card numbers, and Social Security Numbers (SSNs) from all application logs."
+      },
+      {
+        "questionId": "Q-SAFE-05",
+        "question": "What replacement placeholder is inserted when prompt injection instructions are detected at ingestion?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-billing-06",
+          "doc-ingest-03",
+          "doc-cache-05",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Detected prompt injection directives in document chunks are stripped and replaced with the [INSTRUCTION_REDACTED] placeholder."
+      },
+      {
+        "questionId": "Q-RET-01",
+        "question": "What formula calculates the Reciprocal Rank Fusion (RRF) score in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The RRF score is computed as: 1.0 / (rrf_k + vector_rank) + 1.0 / (rrf_k + text_rank), where rrf_k defaults to 60."
+      },
+      {
+        "questionId": "Q-RET-02",
+        "question": "What PostgreSQL extension and distance operator power dense vector search in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dense vector search is powered by pgvector using the <=> cosine distance operator on 1536-dimensional embeddings."
+      },
+      {
+        "questionId": "Q-RET-03",
+        "question": "What PostgreSQL full-text search types and ranking functions power lexical search in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-ingest-03",
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Lexical search uses PostgreSQL tsvector columns queried via plainto_tsquery and ranked with the ts_rank_cd function."
+      },
+      {
+        "questionId": "Q-RET-04",
+        "question": "Why does hybrid RRF retrieval outperform vector-only or keyword-only search?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-arch-01",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Hybrid RRF combines the semantic understanding of dense vector embeddings with the exact keyword precision of full-text search for acronyms and terms."
+      },
+      {
+        "questionId": "Q-RET-05",
+        "question": "What default value is assigned to the RRF constant rrf_k in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "The default value for the RRF smoothing constant rrf_k is 60."
+      }
+    ],
+    "hybrid": [
+      {
+        "questionId": "Q-ARCH-01",
+        "question": "How is the Dewey monorepo organized across workspaces?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey is structured as an npm monorepo with distinct workspaces including apps/api, apps/worker, apps/web, packages/shared, evals, loadtests, and infra."
+      },
+      {
+        "questionId": "Q-ARCH-02",
+        "question": "What layered architectural pattern does Dewey follow for API code?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey strictly follows a layered architectural pattern: route -> controller -> service -> repository, with zero business logic permitted in routes."
+      },
+      {
+        "questionId": "Q-ARCH-03",
+        "question": "Where is the OpenAPI documentation specification served in Dewey?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-safety-07",
+          "doc-retrieval-08",
+          "doc-ingest-03",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey serves its OpenAPI specifications generated from Zod validation schemas at the /docs route."
+      },
+      {
+        "questionId": "Q-ARCH-04",
+        "question": "How does Dewey handle centralized errors across the API?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey uses a centralized error handler with a typed AppError class supporting specific error codes like UNAUTHORIZED, FORBIDDEN, and PAYMENT_REQUIRED."
+      },
+      {
+        "questionId": "Q-ARCH-05",
+        "question": "How is application configuration validated during Dewey startup?",
+        "expectedDocumentIds": ["doc-arch-01"],
+        "retrievedDocIds": [
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-billing-06",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Application configuration is loaded from environment variables and strictly validated using Zod schemas at startup."
+      },
+      {
+        "questionId": "Q-RLS-01",
+        "question": "Why does Dewey connect to PostgreSQL as the non-owner role rag_app?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-retrieval-08",
+          "doc-arch-01",
+          "doc-cache-05",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Connecting as the non-owner role rag_app ensures that PostgreSQL Row Level Security (RLS) is unconditionally enforced because non-owners cannot bypass RLS."
+      },
+      {
+        "questionId": "Q-RLS-02",
+        "question": "What SQL command does withTenant execute to set the tenant context?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "withTenant opens an explicit transaction and executes SELECT set_config('app.current_org', orgId, true)."
+      },
+      {
+        "questionId": "Q-RLS-03",
+        "question": "Why is the third parameter set to true in set_config for tenant switching?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-arch-01",
+          "doc-billing-06",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Passing 'true' makes the configuration local to the current transaction, preventing connection pool contamination when connections are reused."
+      },
+      {
+        "questionId": "Q-RLS-04",
+        "question": "What happens if a query is executed outside of withTenant in Dewey?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Queries run outside of withTenant yield zero rows or fail because the RLS policy requires org_id to match current_setting(app.current_org)."
+      },
+      {
+        "questionId": "Q-RLS-05",
+        "question": "How is tenant data filtered inside PostgreSQL table policies?",
+        "expectedDocumentIds": ["doc-rls-02"],
+        "retrievedDocIds": [
+          "doc-rls-02",
+          "doc-retrieval-08",
+          "doc-cache-05",
+          "doc-arch-01",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "PostgreSQL RLS policies compare org_id = current_setting('app.current_org', true)::uuid on every tenant table query."
+      },
+      {
+        "questionId": "Q-ING-01",
+        "question": "What are the four discrete stages of the Dewey ingestion pipeline?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The Dewey ingestion pipeline consists of four stages: parse, chunk, embed, and index."
+      },
+      {
+        "questionId": "Q-ING-02",
+        "question": "What target token size and overlap does the recursive chunking splitter use?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-ratelimit-04",
+          "doc-rls-02",
+          "doc-billing-06",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The recursive chunking splitter targets approximately 500 tokens with 10 to 15 percent overlap."
+      },
+      {
+        "questionId": "Q-ING-03",
+        "question": "How does Dewey guarantee idempotency when indexing chunks into the database?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-billing-06",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey guarantees idempotency using an ON CONFLICT (document_id, chunk_index) DO UPDATE upsert clause on the document_chunks table."
+      },
+      {
+        "questionId": "Q-ING-04",
+        "question": "What formats can the Dewey document parser stage handle?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-retrieval-08"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The modular document parsers support PDF, DOCX, TXT, and web URLs."
+      },
+      {
+        "questionId": "Q-ING-05",
+        "question": "What happens to failed ingestion jobs in the worker pipeline?",
+        "expectedDocumentIds": ["doc-ingest-03"],
+        "retrievedDocIds": [
+          "doc-ingest-03",
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-retrieval-08",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Failed jobs retry with exponential backoff and are eventually routed to a dead-letter queue with replay support."
+      },
+      {
+        "questionId": "Q-RATE-01",
+        "question": "How does Dewey implement atomic rate limiting without concurrency race conditions?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-rls-02",
+          "doc-billing-06",
+          "doc-safety-07",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey executes an atomic Redis Lua script that computes fractional token refills with millisecond timestamps, avoiding concurrency race conditions."
+      },
+      {
+        "questionId": "Q-RATE-02",
+        "question": "What HTTP status code and headers are returned when a tenant exceeds their rate limit?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-billing-06",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "When rate limits are exceeded, Dewey returns HTTP 429 Too Many Requests with RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset, and Retry-After headers."
+      },
+      {
+        "questionId": "Q-RATE-03",
+        "question": "Where do rate limits originate from in Dewey?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-ratelimit-04",
+          "doc-arch-01",
+          "doc-billing-06",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.5,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Rate limits are derived from the organization's plan (e.g. 60 RPM for Starter, 300 RPM for Pro, 1000 RPM for Enterprise)."
+      },
+      {
+        "questionId": "Q-RATE-04",
+        "question": "What rate limit is assigned to the Pro plan in Dewey?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-billing-06",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The Pro plan has a rate limit of 300 requests per minute (RPM)."
+      },
+      {
+        "questionId": "Q-RATE-05",
+        "question": "How does the rate limiter calculate token replenishment over time?",
+        "expectedDocumentIds": ["doc-ratelimit-04"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-retrieval-08"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "The Lua script calculates the elapsed time in milliseconds since the last token consumption and adds the fractional refill to the token balance up to capacity."
+      },
+      {
+        "questionId": "Q-CACHE-01",
+        "question": "How are cache keys scoped in Dewey to prevent cross-tenant data leakage?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-arch-01"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Cache keys are strictly partitioned per tenant using the format 'dewey:semantic_cache:${orgId}'."
+      },
+      {
+        "questionId": "Q-CACHE-02",
+        "question": "What similarity metric and default threshold determine a semantic cache hit?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-ingest-03",
+          "doc-arch-01",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "A semantic cache hit requires cosine similarity between the query embedding and a cached entry to meet or exceed the default threshold of 0.92."
+      },
+      {
+        "questionId": "Q-CACHE-03",
+        "question": "What data does a semantic cache hit return to the client?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "A semantic cache hit immediately returns the cached answer text, citations, and metadata with cacheHit: true without calling the LLM."
+      },
+      {
+        "questionId": "Q-CACHE-04",
+        "question": "How are semantic cache hits recorded for tenant usage tracking?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-billing-06",
+          "doc-ratelimit-04",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Cache hits are recorded in usage_events with cache_hit = true, accounting for query embedding tokens while avoiding LLM completion costs."
+      },
+      {
+        "questionId": "Q-CACHE-05",
+        "question": "What backend store powers Dewey semantic cache?",
+        "expectedDocumentIds": ["doc-cache-05"],
+        "retrievedDocIds": [
+          "doc-cache-05",
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-billing-06",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The semantic cache is backed by Redis with configurable TTLs and vector cosine similarity matching."
+      },
+      {
+        "questionId": "Q-BILL-01",
+        "question": "What monthly token quota is allocated to the Starter and Pro plans?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-billing-06",
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.5,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "The Starter plan provides 100,000 monthly tokens, while the Pro plan provides 2,000,000 monthly tokens."
+      },
+      {
+        "questionId": "Q-BILL-02",
+        "question": "How does Dewey prevent processing duplicate Stripe webhook events?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-rls-02",
+          "doc-ratelimit-04"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Dewey inserts each event ID into the stripe_events table using ON CONFLICT (id) DO NOTHING, safely ignoring replayed webhooks."
+      },
+      {
+        "questionId": "Q-BILL-03",
+        "question": "How does the billing webhook handler verify request authenticity?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-rls-02",
+          "doc-ratelimit-04",
+          "doc-arch-01",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The webhook handler validates the Stripe-Signature header using the raw request buffer to verify cryptographic authenticity."
+      },
+      {
+        "questionId": "Q-BILL-04",
+        "question": "What table tracks plan upgrades triggered by checkout.session.completed?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-billing-06",
+          "doc-ratelimit-04",
+          "doc-ingest-03",
+          "doc-retrieval-08",
+          "doc-safety-07"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Plan upgrades modify the organizations table, updating the plan, monthly_token_quota, rate_limit_rpm, and max_documents columns."
+      },
+      {
+        "questionId": "Q-BILL-05",
+        "question": "What happens when a tenant organization exceeds their monthly token quota?",
+        "expectedDocumentIds": ["doc-billing-06"],
+        "retrievedDocIds": [
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-billing-06",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 0.25,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "When a tenant exceeds their monthly token quota, pre-flight checks reject chat requests with HTTP 402 Payment Required."
+      },
+      {
+        "questionId": "Q-SAFE-01",
+        "question": "How does Dewey delimit retrieved context to defend against prompt injection?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-billing-06",
+          "doc-rls-02"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Retrieved context is enclosed within explicit <untrusted_context> tags in the prompt, instructing the model to treat documents strictly as passive data."
+      },
+      {
+        "questionId": "Q-SAFE-02",
+        "question": "What secret token does the output safety guardrail check to detect system prompt leaks?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-ratelimit-04",
+          "doc-cache-05",
+          "doc-rls-02",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The output guardrail checks for the secret canary token DEWEY_CANARY_SYS_98a72f01 and system prompt signatures, refusing any answer disclosing them."
+      },
+      {
+        "questionId": "Q-SAFE-03",
+        "question": "What algorithm validates credit card numbers before PII redaction?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-ingest-03",
+          "doc-arch-01",
+          "doc-ratelimit-04",
+          "doc-retrieval-08"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Credit card numbers are validated using the standard Luhn mod-10 algorithm to prevent false positive redactions on non-card numeric strings."
+      },
+      {
+        "questionId": "Q-SAFE-04",
+        "question": "What PII types are automatically scrubbed from application logs in Dewey?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-ingest-03",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dewey scrubs emails, phone numbers, credit card numbers, and Social Security Numbers (SSNs) from all application logs."
+      },
+      {
+        "questionId": "Q-SAFE-05",
+        "question": "What replacement placeholder is inserted when prompt injection instructions are detected at ingestion?",
+        "expectedDocumentIds": ["doc-safety-07"],
+        "retrievedDocIds": [
+          "doc-safety-07",
+          "doc-ingest-03",
+          "doc-billing-06",
+          "doc-ratelimit-04",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "Detected prompt injection directives in document chunks are stripped and replaced with the [INSTRUCTION_REDACTED] placeholder."
+      },
+      {
+        "questionId": "Q-RET-01",
+        "question": "What formula calculates the Reciprocal Rank Fusion (RRF) score in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-ratelimit-04",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "The RRF score is computed as: 1.0 / (rrf_k + vector_rank) + 1.0 / (rrf_k + text_rank), where rrf_k defaults to 60."
+      },
+      {
+        "questionId": "Q-RET-02",
+        "question": "What PostgreSQL extension and distance operator power dense vector search in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-cache-05",
+          "doc-safety-07",
+          "doc-billing-06"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Dense vector search is powered by pgvector using the <=> cosine distance operator on 1536-dimensional embeddings."
+      },
+      {
+        "questionId": "Q-RET-03",
+        "question": "What PostgreSQL full-text search types and ranking functions power lexical search in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-rls-02",
+          "doc-ingest-03",
+          "doc-safety-07",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Lexical search uses PostgreSQL tsvector columns queried via plainto_tsquery and ranked with the ts_rank_cd function."
+      },
+      {
+        "questionId": "Q-RET-04",
+        "question": "Why does hybrid RRF retrieval outperform vector-only or keyword-only search?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-arch-01",
+          "doc-rls-02",
+          "doc-safety-07",
+          "doc-cache-05"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 1,
+        "relevance": 1,
+        "generatedAnswer": "Hybrid RRF combines the semantic understanding of dense vector embeddings with the exact keyword precision of full-text search for acronyms and terms."
+      },
+      {
+        "questionId": "Q-RET-05",
+        "question": "What default value is assigned to the RRF constant rrf_k in Dewey?",
+        "expectedDocumentIds": ["doc-retrieval-08"],
+        "retrievedDocIds": [
+          "doc-retrieval-08",
+          "doc-safety-07",
+          "doc-cache-05",
+          "doc-billing-06",
+          "doc-ingest-03"
+        ],
+        "recallAt5": 1,
+        "mrr": 1,
+        "hitRateAt5": 1,
+        "faithfulness": 0.5,
+        "relevance": 1,
+        "generatedAnswer": "The default value for the RRF smoothing constant rrf_k is 60."
+      }
+    ]
+  },
+  "markdownTable": "| Retrieval Mode | Recall@1 | Recall@3 | Recall@5 | MRR | Hit Rate@5 | Faithfulness | Answer Relevance |\n|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|\n| Vector-Only | 87.5% | 95.0% | 100.0% | 0.918 | 100.0% | 87.5% | 100.0% |\n| Keyword-Only (BM25) | 95.0% | 100.0% | 100.0% | 0.971 | 100.0% | 88.8% | 100.0% |\n| **Hybrid (RRF)** | 92.5% | 97.5% | 100.0% | 0.956 | 100.0% | 87.5% | 100.0% |"
+}
