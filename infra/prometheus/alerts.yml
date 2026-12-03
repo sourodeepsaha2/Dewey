@@ -1,0 +1,61 @@
+groups:
+  - name: dewey-api-slo
+    rules:
+      - alert: DeweyHighHttp5xxRate
+        expr: |
+          sum(rate(dewey_http_request_duration_seconds_count{status_code=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(dewey_http_request_duration_seconds_count[5m])), 1e-6)
+          > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High HTTP 5xx error rate on Dewey API"
+          description: "5xx error ratio exceeded 5% over the last 5 minutes."
+
+      - alert: DeweyHighHttpP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(dewey_http_request_duration_seconds_bucket[5m])) by (le, route)
+          ) > 2.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated p95 API latency on {{ $labels.route }}"
+          description: "95th percentile HTTP latency exceeded 2.5s for 5 minutes."
+
+  - name: dewey-llm-and-ingestion
+    rules:
+      - alert: DeweyHighLlmErrorRate
+        expr: |
+          sum(rate(dewey_llm_errors_total[5m]))
+          /
+          clamp_min(sum(rate(dewey_llm_requests_total[5m])), 1e-6)
+          > 0.10
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High LLM provider error rate"
+          description: "More than 10% of LLM requests failed over the last 5 minutes."
+
+      - alert: DeweyIngestionQueueBacklog
+        expr: dewey_queue_depth{state="waiting"} > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "BullMQ ingestion queue backlog growing"
+          description: "Waiting jobs in {{ $labels.queue }} exceeded 100 for 5 minutes."
+
+      - alert: DeweyIngestionFailedJobs
+        expr: dewey_queue_depth{state="failed"} > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Failed ingestion jobs accumulating"
+          description: "Failed job count in {{ $labels.queue }} exceeded 10. Consider inspecting the DLQ."
