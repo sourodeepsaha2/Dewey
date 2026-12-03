@@ -3,6 +3,7 @@ import express, { Express } from 'express';
 import { requestIdMiddleware } from './middleware/requestId';
 import { requestLoggerMiddleware } from './middleware/requestLogger';
 import { observabilityMiddleware } from './middleware/observability';
+import { securityHeadersMiddleware } from './middleware/securityHeaders';
 import { centralErrorHandler } from './middleware/errorHandler';
 import { createHealthRouter } from './modules/health/health.routes';
 import { createAuthRouter } from './modules/auth/auth.routes';
@@ -16,6 +17,10 @@ import { AppError } from '@dewey/shared';
 
 export function createApp(): Express {
   const app = express();
+  app.disable('x-powered-by');
+
+  // Security headers & CORS
+  app.use(securityHeadersMiddleware);
 
   // Basic middleware with rawBody preservation for Stripe webhook verification
   app.use(
