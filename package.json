@@ -26,7 +26,10 @@
     "eval:broken": "npm run eval:broken --workspace=@dewey/evals",
     "dev": "npm run dev --workspace=@dewey/api",
     "dev:worker": "npm run dev --workspace=@dewey/worker",
+    "dev:web": "npm run dev --workspace=@dewey/web",
     "migrate": "npm run migrate --workspace=@dewey/api",
+    "replay:dlq": "npm run replay:dlq --workspace=@dewey/worker",
+    "verify": "npm run lint && npm run typecheck && npm run build && npm test",
     "loadtest:chat": "k6 run loadtests/src/chat-ramp.js",
     "loadtest:mixed": "k6 run loadtests/src/mixed-workload.js"
   },
