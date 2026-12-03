@@ -8,6 +8,7 @@
     "build": "tsc -b",
     "clean": "rimraf dist tsconfig.tsbuildinfo",
     "start": "node dist/index.js",
+    "replay:dlq": "tsx src/replayDlq.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
