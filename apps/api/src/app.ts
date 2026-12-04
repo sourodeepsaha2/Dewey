@@ -12,6 +12,7 @@ import { createDocumentsRouter } from './modules/documents/documents.routes';
 import { createChatRouter } from './modules/chat/chat.routes';
 import { createUsageRouter } from './modules/usage/usage.routes';
 import { createBillingRouter } from './modules/billing/billing.routes';
+import { createOrgsRouter } from './modules/orgs/orgs.routes';
 import { createDocsRouter } from './docs/openapi';
 import { AppError } from '@dewey/shared';
 
@@ -58,6 +59,7 @@ export function createApp(): Express {
   v1Router.use('/orgs/:orgId/chat', createChatRouter());
   v1Router.use('/orgs/:orgId/usage', createUsageRouter());
   v1Router.use('/orgs/:orgId/billing', createBillingRouter());
+  v1Router.use('/orgs/:orgId/settings', createOrgsRouter());
 
   app.use('/v1', v1Router);
 
