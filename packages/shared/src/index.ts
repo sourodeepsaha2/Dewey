@@ -12,6 +12,7 @@ export * from './storage/s3';
 export * from './parsers/types';
 export * from './parsers/registry';
 export * from './parsers/txtParser';
+export * from './parsers/markdownParser';
 export * from './parsers/pdfParser';
 export * from './parsers/docxParser';
 export * from './parsers/urlParser';

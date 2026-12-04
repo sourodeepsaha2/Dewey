@@ -1,5 +1,6 @@
 import { IDocumentParser } from './types';
 import { TxtParser } from './txtParser';
+import { MarkdownParser } from './markdownParser';
 import { PdfParser } from './pdfParser';
 import { DocxParser } from './docxParser';
 import { UrlParser } from './urlParser';
@@ -10,6 +11,7 @@ export class ParserRegistry {
     new PdfParser(),
     new DocxParser(),
     new UrlParser(),
+    new MarkdownParser(),
     new TxtParser(),
   ];
 
