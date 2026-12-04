@@ -18,6 +18,7 @@ export * from './parsers/urlParser';
 export * from './chunking/types';
 export * from './chunking/recursiveSplitter';
 export * from './chunking/markdownChunker';
+export * from './chunking/sentenceWindowChunker';
 export * from './embeddings/types';
 export * from './embeddings/mockProvider';
 export * from './embeddings/openaiProvider';
