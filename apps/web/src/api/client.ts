@@ -12,12 +12,19 @@ import {
   Citation,
 } from './types';
 
+declare const __DEWEY_API_URL__: string | undefined;
+
+function getDefaultApiUrl(): string {
+  const raw = typeof __DEWEY_API_URL__ !== 'undefined' ? __DEWEY_API_URL__ : '';
+  return raw.replace(/\/+$/, '');
+}
+
 export class ApiClient {
   private baseUrl: string;
   private token: string | null = null;
 
-  constructor(baseUrl = '') {
-    this.baseUrl = baseUrl;
+  constructor(baseUrl = getDefaultApiUrl()) {
+    this.baseUrl = baseUrl.replace(/\/+$/, '');
     // Restore token from localStorage if available
     if (typeof window !== 'undefined') {
       this.token = localStorage.getItem('dewey_access_token');

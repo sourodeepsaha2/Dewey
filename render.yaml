@@ -1,0 +1,85 @@
+services:
+  # 1. Express API (REST + SSE Streaming)
+  - type: web
+    name: dewey-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false # Set to your PostgreSQL (pgvector) rag_app connection string (e.g. Neon/Supabase)
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: dewey-redis
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: API_KEY_SALT
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false # Set to your Vercel URL, e.g. https://dewey-web.vercel.app
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_BUCKET
+        value: dewey-documents
+      - key: S3_FORCE_PATH_STYLE
+        value: "true"
+
+  # 2. BullMQ Document Ingestion Worker
+  - type: worker
+    name: dewey-worker
+    runtime: docker
+    dockerfilePath: ./apps/worker/Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL
+        sync: false # Same PostgreSQL (pgvector) rag_app connection string
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: dewey-redis
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_BUCKET
+        value: dewey-documents
+      - key: S3_FORCE_PATH_STYLE
+        value: "true"
+
+  # 3. Managed Redis (BullMQ, Rate Limiter, Sessions, Semantic Cache)
+  - type: keyvalue
+    name: dewey-redis
+    plan: free
+    ipAllowList: []
