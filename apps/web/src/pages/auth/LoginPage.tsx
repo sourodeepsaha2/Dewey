@@ -9,8 +9,8 @@ export const DEMO_CREDENTIALS = {
   name: 'Demo Recruiter',
   email: 'demo@dewey.io',
   password: 'DemoUser123!',
-  orgName: 'Dewey Demo',
-  orgSlug: 'dewey-demo',
+  orgName: 'Dewey Recruiter Demo',
+  orgSlug: 'dewey-recruiter-demo',
 };
 
 export const LoginPage: React.FC = () => {
