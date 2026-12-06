@@ -4,7 +4,7 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { LoginPage } from './LoginPage';
+import { LoginPage, DEMO_CREDENTIALS } from './LoginPage';
 import { api } from '../../api/client';
 import * as AuthContextModule from '../../context/AuthContext';
 
@@ -21,6 +21,7 @@ jest.mock('../../api/client', () => ({
   api: {
     auth: {
       login: jest.fn(),
+      register: jest.fn(),
     },
   },
 }));
@@ -61,7 +62,7 @@ describe('LoginPage', () => {
     fireEvent.change(screen.getByLabelText(/Password/i), {
       target: { value: 'StrongPass123!' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /Sign In/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Sign In$/i }));
 
     await waitFor(() => {
       expect(api.auth.login).toHaveBeenCalledWith({
@@ -84,10 +85,46 @@ describe('LoginPage', () => {
     fireEvent.change(screen.getByLabelText(/Password/i), {
       target: { value: 'wrongpass' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /Sign In/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Sign In$/i }));
 
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent('Invalid credentials');
     expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
+  it('fills demo credentials when clicking Fill Demo Credentials', () => {
+    render(<LoginPage />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Fill Demo Credentials/i }));
+
+    expect(screen.getByLabelText(/Email address/i)).toHaveValue(DEMO_CREDENTIALS.email);
+    expect(screen.getByLabelText(/Password/i)).toHaveValue(DEMO_CREDENTIALS.password);
+  });
+
+  it('auto-provisions demo account on first One-Click Demo Sign In and navigates to /chat', async () => {
+    const demoAuthPayload = {
+      accessToken: 'jwt-demo',
+      refreshToken: 'refresh-demo',
+      user: { id: 'usr-demo', email: DEMO_CREDENTIALS.email, name: DEMO_CREDENTIALS.name },
+      org: { id: 'org-demo', name: DEMO_CREDENTIALS.orgName, slug: DEMO_CREDENTIALS.orgSlug, plan: 'free', role: 'owner' as const },
+    };
+    (api.auth.login as jest.Mock).mockRejectedValueOnce(new Error('Invalid email or password'));
+    (api.auth.register as jest.Mock).mockResolvedValueOnce(demoAuthPayload);
+
+    render(<LoginPage />);
+
+    fireEvent.click(screen.getByRole('button', { name: /One-Click Demo Sign In/i }));
+
+    await waitFor(() => {
+      expect(api.auth.register).toHaveBeenCalledWith({
+        name: DEMO_CREDENTIALS.name,
+        email: DEMO_CREDENTIALS.email,
+        password: DEMO_CREDENTIALS.password,
+        orgName: DEMO_CREDENTIALS.orgName,
+        orgSlug: DEMO_CREDENTIALS.orgSlug,
+      });
+      expect(mockLogin).toHaveBeenCalledWith(demoAuthPayload);
+      expect(mockNavigate).toHaveBeenCalledWith('/chat');
+    });
   });
 });
