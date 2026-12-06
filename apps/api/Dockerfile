@@ -1,5 +1,5 @@
 # Stage 1: Build shared & API workspaces
-FROM node:20-alpine AS builder
+FROM node:20-bookworm-slim AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json tsconfig.base.json tsconfig.json ./
@@ -13,12 +13,12 @@ COPY apps/api/src ./apps/api/src
 
 RUN npm run build --workspace=@dewey/shared && npm run build --workspace=@dewey/api
 
-# Stage 2: Minimal production runtime
-FROM node:20-alpine AS runtime
+# Stage 2: Minimal production runtime (glibc for prebuilt argon2 binaries)
+FROM node:20-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 
-RUN addgroup -S dewey && adduser -S dewey -G dewey
+RUN groupadd --system dewey && useradd --system --gid dewey dewey
 
 COPY package.json package-lock.json ./
 COPY packages/shared/package.json ./packages/shared/
@@ -34,6 +34,6 @@ USER dewey
 EXPOSE 3000
 
 HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:3000/health || exit 1
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
 CMD ["node", "apps/api/dist/index.js"]

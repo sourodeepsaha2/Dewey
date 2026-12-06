@@ -1,5 +1,5 @@
 # Stage 1: Build shared & worker workspaces
-FROM node:20-alpine AS builder
+FROM node:20-bookworm-slim AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json tsconfig.base.json tsconfig.json ./
@@ -13,12 +13,12 @@ COPY apps/worker/src ./apps/worker/src
 
 RUN npm run build --workspace=@dewey/shared && npm run build --workspace=@dewey/worker
 
-# Stage 2: Minimal production runtime
-FROM node:20-alpine AS runtime
+# Stage 2: Minimal production runtime (glibc for prebuilt argon2 binaries)
+FROM node:20-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 
-RUN addgroup -S dewey && adduser -S dewey -G dewey
+RUN groupadd --system dewey && useradd --system --gid dewey dewey
 
 COPY package.json package-lock.json ./
 COPY packages/shared/package.json ./packages/shared/
