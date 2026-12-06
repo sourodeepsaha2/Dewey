@@ -16,6 +16,7 @@ COPY apps/worker/src ./apps/worker/src
 
 RUN npm run build --workspace=@dewey/shared && npm run build --workspace=@dewey/worker
 RUN npm prune --omit=dev --workspace=@dewey/shared --workspace=@dewey/worker --include-workspace-root
+RUN mkdir -p /app/packages/shared/node_modules /app/apps/worker/node_modules
 
 # Stage 2: Minimal production runtime (no build toolchain)
 FROM node:20-bookworm-slim AS runtime
@@ -28,6 +29,8 @@ COPY package.json ./
 COPY packages/shared/package.json ./packages/shared/
 COPY apps/worker/package.json ./apps/worker/
 COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages/shared/node_modules ./packages/shared/node_modules
+COPY --from=builder /app/apps/worker/node_modules ./apps/worker/node_modules
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/apps/worker/dist ./apps/worker/dist
 

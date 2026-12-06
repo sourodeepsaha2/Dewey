@@ -16,6 +16,7 @@ COPY apps/api/src ./apps/api/src
 
 RUN npm run build --workspace=@dewey/shared && npm run build --workspace=@dewey/api
 RUN npm prune --omit=dev --workspace=@dewey/shared --workspace=@dewey/api --include-workspace-root
+RUN mkdir -p /app/packages/shared/node_modules /app/apps/api/node_modules
 
 # Stage 2: Minimal production runtime (no build toolchain)
 FROM node:20-bookworm-slim AS runtime
@@ -28,6 +29,8 @@ COPY package.json ./
 COPY packages/shared/package.json ./packages/shared/
 COPY apps/api/package.json ./apps/api/
 COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages/shared/node_modules ./packages/shared/node_modules
+COPY --from=builder /app/apps/api/node_modules ./apps/api/node_modules
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
 COPY apps/api/src/db/schema.sql ./apps/api/dist/db/schema.sql
