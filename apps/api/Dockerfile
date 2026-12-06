@@ -1,6 +1,9 @@
-# Stage 1: Build shared & API workspaces
+# Stage 1: Build shared & API workspaces (with native build tools for argon2)
 FROM node:20-bookworm-slim AS builder
 WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
+  && rm -rf /var/lib/apt/lists/*
 
 COPY package.json package-lock.json tsconfig.base.json tsconfig.json ./
 COPY packages/shared/package.json packages/shared/tsconfig.json ./packages/shared/
@@ -12,20 +15,19 @@ COPY packages/shared/src ./packages/shared/src
 COPY apps/api/src ./apps/api/src
 
 RUN npm run build --workspace=@dewey/shared && npm run build --workspace=@dewey/api
+RUN npm prune --omit=dev --workspace=@dewey/shared --workspace=@dewey/api --include-workspace-root
 
-# Stage 2: Minimal production runtime (glibc for prebuilt argon2 binaries)
+# Stage 2: Minimal production runtime (no build toolchain)
 FROM node:20-bookworm-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 
 RUN groupadd --system dewey && useradd --system --gid dewey dewey
 
-COPY package.json package-lock.json ./
+COPY package.json ./
 COPY packages/shared/package.json ./packages/shared/
 COPY apps/api/package.json ./apps/api/
-
-RUN npm ci --omit=dev --workspace=@dewey/shared --workspace=@dewey/api --include-workspace-root
-
+COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/packages/shared/dist ./packages/shared/dist
 COPY --from=builder /app/apps/api/dist ./apps/api/dist
 COPY apps/api/src/db/schema.sql ./apps/api/dist/db/schema.sql
