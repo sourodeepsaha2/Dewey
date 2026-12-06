@@ -17,35 +17,52 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(() => {
-    const saved = localStorage.getItem('dewey_user');
-    return saved ? JSON.parse(saved) : null;
-  });
+function safeParseStorage<T>(key: string): T | null {
+  try {
+    const saved = localStorage.getItem(key);
+    if (!saved || saved === 'undefined' || saved === 'null') return null;
+    return JSON.parse(saved) as T;
+  } catch {
+    localStorage.removeItem(key);
+    return null;
+  }
+}
 
-  const [org, setOrg] = useState<Organization | null>(() => {
-    const saved = localStorage.getItem('dewey_org');
-    return saved ? JSON.parse(saved) : null;
-  });
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [user, setUser] = useState<User | null>(() => safeParseStorage<User>('dewey_user'));
+
+  const [org, setOrg] = useState<Organization | null>(() =>
+    safeParseStorage<Organization>('dewey_org'),
+  );
 
   const [token, setTokenState] = useState<string | null>(() => {
-    return localStorage.getItem('dewey_access_token');
+    const saved = localStorage.getItem('dewey_access_token');
+    return saved && saved !== 'undefined' && saved !== 'null' ? saved : null;
   });
 
   useEffect(() => {
     api.setToken(token);
   }, [token]);
 
-  const login = (data: LoginResponse) => {
+  const login = (
+    data: LoginResponse & { tokens?: { accessToken?: string; refreshToken?: string } },
+  ) => {
+    const accessToken = data.accessToken || data.tokens?.accessToken || '';
+    const refreshToken = data.refreshToken || data.tokens?.refreshToken || '';
+
     setUser(data.user);
     setOrg(data.org);
-    setTokenState(data.accessToken);
+    setTokenState(accessToken || null);
 
     localStorage.setItem('dewey_user', JSON.stringify(data.user));
     localStorage.setItem('dewey_org', JSON.stringify(data.org));
-    localStorage.setItem('dewey_access_token', data.accessToken);
-    localStorage.setItem('dewey_refresh_token', data.refreshToken);
-    api.setToken(data.accessToken);
+    if (accessToken) {
+      localStorage.setItem('dewey_access_token', accessToken);
+    }
+    if (refreshToken) {
+      localStorage.setItem('dewey_refresh_token', refreshToken);
+    }
+    api.setToken(accessToken || null);
   };
 
   const logout = () => {

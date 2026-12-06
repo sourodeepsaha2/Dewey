@@ -90,19 +90,45 @@ export class ApiClient {
     return res.json() as Promise<T>;
   }
 
+  // Normalize backend auth responses ({ user, org, tokens: { accessToken, refreshToken } })
+  // as well as flat test shapes ({ user, org, accessToken, refreshToken })
+  private normalizeAuthResponse<T extends LoginResponse>(raw: T & {
+    tokens?: { accessToken?: string; refreshToken?: string };
+  }): T {
+    return {
+      ...raw,
+      accessToken: raw.accessToken || raw.tokens?.accessToken || '',
+      refreshToken: raw.refreshToken || raw.tokens?.refreshToken || '',
+      org: raw.org
+        ? {
+            ...raw.org,
+            plan: raw.org.plan || 'free',
+          }
+        : raw.org,
+    };
+  }
+
   // Auth endpoints
   public auth = {
-    register: (data: RegisterRequest): Promise<RegisterResponse> =>
-      this.request<RegisterResponse>('/v1/auth/register', {
+    register: async (data: RegisterRequest): Promise<RegisterResponse> => {
+      const raw = await this.request<
+        RegisterResponse & { tokens?: { accessToken?: string; refreshToken?: string } }
+      >('/v1/auth/register', {
         method: 'POST',
         body: JSON.stringify(data),
-      }),
+      });
+      return this.normalizeAuthResponse(raw);
+    },
 
-    login: (data: LoginRequest): Promise<LoginResponse> =>
-      this.request<LoginResponse>('/v1/auth/login', {
+    login: async (data: LoginRequest): Promise<LoginResponse> => {
+      const raw = await this.request<
+        LoginResponse & { tokens?: { accessToken?: string; refreshToken?: string } }
+      >('/v1/auth/login', {
         method: 'POST',
         body: JSON.stringify(data),
-      }),
+      });
+      return this.normalizeAuthResponse(raw);
+    },
 
     refresh: (refreshToken: string): Promise<{ accessToken: string; refreshToken: string }> =>
       this.request('/v1/auth/refresh', {
